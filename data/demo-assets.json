@@ -1,0 +1,52 @@
+{
+  "offerings": [
+    {
+      "id": "off-001",
+      "name": "Brooklyn Mixed-Use Block",
+      "category": "real_estate",
+      "jurisdiction": "US · NY",
+      "unitPrice": 500,
+      "currency": "USDC",
+      "apy": 7.2,
+      "minUnits": 10,
+      "status": "open",
+      "description": "Fractional interest in a stabilized income property; distributions quarterly."
+    },
+    {
+      "id": "off-002",
+      "name": "EU Corporate Bond Basket",
+      "category": "fixed_income",
+      "jurisdiction": "EU",
+      "unitPrice": 1000,
+      "currency": "USDC",
+      "apy": 5.4,
+      "minUnits": 5,
+      "status": "open",
+      "description": "Diversified investment-grade notes; monthly yield accrual."
+    },
+    {
+      "id": "off-003",
+      "name": "Warehouse Receipt — Industrial Metals",
+      "category": "commodity",
+      "jurisdiction": "Global",
+      "unitPrice": 250,
+      "currency": "USDC",
+      "apy": 0,
+      "minUnits": 4,
+      "status": "open",
+      "description": "Token backed by vaulted inventory; redeemable per schedule."
+    },
+    {
+      "id": "off-004",
+      "name": "Solar Farm Revenue Share",
+      "category": "infrastructure",
+      "jurisdiction": "US · TX",
+      "unitPrice": 100,
+      "currency": "USDC",
+      "apy": 8.1,
+      "minUnits": 20,
+      "status": "closing",
+      "description": "Cash flows from power purchase agreements; ESG reporting included."
+    }
+  ]
+}

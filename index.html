@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RWA Lab — Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#">
+        <span class="logo-mark">◇</span>
+        RWA Lab
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#offerings">Offerings</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#tokenize">Tokenize</a>
+      </nav>
+      <div class="header-actions">
+        <span id="network-pill" class="pill pill-muted hidden">Demo</span>
+        <button type="button" id="btn-connect" class="btn btn-primary">
+          Connect wallet
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal" style="--d: 0ms">Real-world assets, on-chain</p>
+          <h1 class="reveal" style="--d: 80ms">Tokenize and manage <span class="gradient-text">physical &amp; financial</span> exposure</h1>
+          <p class="lede reveal" style="--d: 160ms">
+            This MVP simulates RWA workflows: browse offerings, subscribe with demo USDC math,
+            track positions, and register new assets — all in the browser with optional MetaMask.
+          </p>
+          <div class="hero-cta reveal" style="--d: 240ms">
+            <a class="btn btn-primary" href="#offerings">Explore offerings</a>
+            <button type="button" class="btn btn-ghost" id="btn-scroll-tokenize">Register an asset</button>
+          </div>
+          <dl class="hero-stats reveal" style="--d: 320ms">
+            <div>
+              <dt>Demo TVL</dt>
+              <dd id="stat-tvl">—</dd>
+            </div>
+            <div>
+              <dt>Positions</dt>
+              <dd id="stat-positions">—</dd>
+            </div>
+            <div>
+              <dt>Wallet</dt>
+              <dd id="stat-wallet" class="mono">Not connected</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="hero-panel reveal" style="--d: 200ms">
+          <div class="panel-card">
+            <h2 class="panel-title">Live flow</h2>
+            <ol class="flow-list">
+              <li><span>1</span> Connect wallet (optional)</li>
+              <li><span>2</span> Subscribe to an offering</li>
+              <li><span>3</span> Register a new RWA for tokenization</li>
+            </ol>
+            <p class="panel-note">Data is stored in <code>localStorage</code> for this session device — reset anytime.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="offerings" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Offerings</h2>
+          <p>Curated demo basket. Subscriptions update your portfolio instantly.</p>
+        </div>
+        <div id="offerings-grid" class="card-grid"></div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Your portfolio</h2>
+          <p>Aggregated from demo subscriptions. No mainnet transactions occur.</p>
+        </div>
+        <div id="portfolio-empty" class="empty-state hidden">
+          <p>No positions yet. Subscribe from offerings above.</p>
+        </div>
+        <div class="table-wrap hidden" id="portfolio-wrap">
+          <table class="data-table" id="portfolio-table" aria-label="Portfolio positions">
+            <thead>
+              <tr>
+                <th>Asset</th>
+                <th>Units</th>
+                <th>Notional (USDC)</th>
+                <th>Category</th>
+              </tr>
+            </thead>
+            <tbody id="portfolio-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tokenize" class="section">
+      <div class="container narrow">
+        <div class="section-head">
+          <h2>Register an asset</h2>
+          <p>Simulate onboarding a new RWA: metadata is saved locally and appears in your portfolio as a pending mint.</p>
+        </div>
+        <form id="form-tokenize" class="tokenize-form">
+          <div class="form-row two">
+            <label>
+              Asset name
+              <input name="name" type="text" required placeholder="e.g. Miami logistics hub" autocomplete="off" />
+            </label>
+            <label>
+              Category
+              <select name="category" required>
+                <option value="real_estate">Real estate</option>
+                <option value="fixed_income">Fixed income</option>
+                <option value="commodity">Commodity</option>
+                <option value="infrastructure">Infrastructure</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row two">
+            <label>
+              Jurisdiction
+              <input name="jurisdiction" type="text" required placeholder="US · FL" />
+            </label>
+            <label>
+              Target raise (USDC)
+              <input name="targetRaise" type="number" min="1000" step="100" value="500000" required />
+            </label>
+          </div>
+          <label>
+            Description
+            <textarea name="description" rows="3" placeholder="Collateral, cadence, legal wrapper (demo text only)…"></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">Submit registration (demo)</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>RWA Lab MVP — demo only. Not financial advice. No real token issuance.</p>
+      <button type="button" class="btn btn-text" id="btn-reset">Reset demo data</button>
+    </div>
+  </footer>
+
+  <div id="toast-host" class="toast-host" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
